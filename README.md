@@ -1,25 +1,27 @@
-# Handwritten Digit Classification using Deep Learning (Keras)
+# Handwritten Digit Classification using TensorFlow & Keras
 
 ## Overview
 
-This project implements a Handwritten Digit Classification system using a Deep Neural Network built with TensorFlow/Keras. The model is trained on the MNIST dataset, a widely used benchmark dataset containing grayscale images of handwritten digits (0–9).
+This project implements a Handwritten Digit Classification model using an Artificial Neural Network (ANN) built with TensorFlow/Keras. The model is trained on the MNIST dataset to recognize handwritten digits from 0 to 9.
 
-The objective is to accurately recognize and classify handwritten digits using deep learning techniques.
+The project demonstrates the complete deep learning workflow, including data preprocessing, model building, training, evaluation, and performance visualization.
 
 ---
 
 ## Dataset
 
-- Dataset: MNIST (built-in Keras dataset)
-- Training Images: 60,000
-- Testing Images: 10,000
-- Image Size: 28 × 28 pixels
-- Classes: 10 (Digits 0–9)
+**MNIST Handwritten Digits Dataset**
 
-The dataset is automatically loaded using:
+- 60,000 Training Images
+- 10,000 Testing Images
+- Image Size: 28 × 28 Pixels
+- 10 Output Classes (Digits 0–9)
+
+Dataset loaded directly from Keras:
 
 ```python
-from tensorflow.keras.datasets import mnist
+from tensorflow import keras
+(X_train, y_train), (X_test, y_test) = keras.datasets.mnist.load_data()
 ```
 
 ---
@@ -31,89 +33,95 @@ from tensorflow.keras.datasets import mnist
 - Keras
 - NumPy
 - Matplotlib
-- Scikit-learn
-
----
-
-## Model Architecture
-
-The neural network consists of:
-
-1. Input Layer (784 features after flattening)
-2. Dense Hidden Layer with ReLU Activation
-3. Dense Hidden Layer with ReLU Activation
-4. Output Layer with Softmax Activation
-
-Example:
-
-```python
-model = Sequential([
-    Flatten(input_shape=(28, 28)),
-    Dense(128, activation='relu'),
-    Dense(64, activation='relu'),
-    Dense(10, activation='softmax')
-])
-```
+- Scikit-Learn
 
 ---
 
 ## Data Preprocessing
 
-- Normalize pixel values from 0–255 to 0–1
-- Flatten images before feeding into the neural network
-- One-hot encoding for labels (if required)
+- Normalized pixel values from 0–255 to 0–1
+- Flattened 28×28 images into feature vectors
+- Split training data with 20% validation data
 
 ---
 
-## Training
+## Model Architecture
 
-```python
-model.compile(
-    optimizer='adam',
-    loss='sparse_categorical_crossentropy',
-    metrics=['accuracy']
-)
+```text
+Input Layer (28×28)
 
-model.fit(X_train, y_train, epochs=10)
+↓ Flatten
+
+Dense Layer (128 neurons, ReLU)
+
+↓
+Dense Layer (32 neurons, ReLU)
+
+↓
+Output Layer (10 neurons, Softmax)
 ```
 
 ---
 
-## Results
+## Training Configuration
 
-- Achieved high classification accuracy on the MNIST test set.
-- Successfully predicts handwritten digits from unseen images.
-- Demonstrates the effectiveness of deep neural networks for image classification tasks.
+- Optimizer: Adam
+- Loss Function: Sparse Categorical Crossentropy
+- Epochs: 25
+- Validation Split: 20%
+
+```python
+model.compile(
+    loss='sparse_categorical_crossentropy',
+    optimizer='Adam',
+    metrics=['accuracy']
+)
+```
+
+---
+
+## Evaluation
+
+The trained model predicts handwritten digits on unseen test data and evaluates performance using:
+
+```python
+from sklearn.metrics import accuracy_score
+accuracy_score(y_test, y_pred)
+```
+
+---
+
+## Visualizations
+
+The project includes:
+
+- Training Loss vs Validation Loss
+- Training Accuracy vs Validation Accuracy
+- Sample Digit Predictions
+- Dataset Image Visualization
 
 ---
 
 ## Project Structure
 
-```
+```text
 Handwritten-Digit-Classification/
 │
-├── digit_classification.ipynb
+├── mnistdataset.ipynb
 ├── README.md
 └── requirements.txt
 ```
 
 ---
 
-## Installation
+## Key Learning Outcomes
 
-Clone the repository:
-
-```bash
-git clone https://github.com/your-username/Handwritten-Digit-Classification.git
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the notebook or Python script.
+- Neural Network Architecture Design
+- Image Data Preprocessing
+- Model Training and Validation
+- Multi-Class Classification
+- Performance Evaluation
+- Deep Learning using TensorFlow/Keras
 
 ---
 
@@ -121,15 +129,8 @@ Run the notebook or Python script.
 
 - Convolutional Neural Networks (CNNs)
 - Hyperparameter Tuning
-- Data Augmentation
-- Model Deployment using Flask/Streamlit
-- Real-time Digit Recognition
-
----
-
-## Sample Prediction
-
-The trained model takes a 28×28 grayscale image as input and predicts the corresponding digit (0–9) with high accuracy.
+- Model Deployment with Streamlit
+- Real-Time Digit Recognition
 
 ---
 
